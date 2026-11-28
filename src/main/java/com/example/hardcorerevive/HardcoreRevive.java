@@ -1,6 +1,7 @@
 package com.example.hardcorerevive;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,7 +11,8 @@ public class HardcoreRevive implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        // All logic lives in the mixin; nothing to register here.
+        CommandRegistrationCallback.EVENT.register(
+                (dispatcher, registryAccess, environment) -> ReviveCommand.register(dispatcher));
         LOGGER.info("Hardcore Revive loaded: dying in hardcore no longer locks you into spectator mode.");
     }
 }
